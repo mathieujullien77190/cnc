@@ -61,8 +61,8 @@ for (const sg of [1, -1]) {
   panels.push({ id: 'PA', category: 'Dessous', thickness: t, outer: wallA, holes: winA, position: [0, -t - HA / 2 + t / 2, sg * (IN / 2 + t / 2)], rotation: [0, sg > 0 ? 0 : 180, 0] })
   panels.push({ id: 'PA', category: 'Dessous', thickness: t, outer: wallB, holes: winB, position: [sg * (IN / 2 + t / 2), -t - HA / 2 + t / 2, 0], rotation: [0, -90 * sg, 0] })
 }
-panels.push({ id: 'PA', category: 'Dessous', thickness: t, outer: plateOutline(IN, IN, { top: { d: t }, right: { d: t }, bottom: { d: t }, left: { d: t } }), holes: [circle(IN / 2, IN / 2, 20)], position: [0, -t - vB - t / 2, 0], rotation: [-90, 0, 0] })
-panels.push({ id: 'PA', category: 'Dessous', thickness: t, outer: plateOutline(IN, IN, { top: { d: t }, right: { d: t }, bottom: { d: t }, left: { d: t } }), holes: [circle(IN / 2, IN / 2, 20)], position: [0, -t - GUIDE - t / 2, 0], rotation: [-90, 0, 0] })
+panels.push({ id: 'PA', category: 'Dessous', thickness: t, outer: plateOutline(IN, IN, { top: { d: t }, right: { d: t }, bottom: { d: t }, left: { d: t } }), holes: [circle(IN / 2, IN / 2, 16.5)], position: [0, -t - vB - t / 2, 0], rotation: [-90, 0, 0] })
+panels.push({ id: 'PA', category: 'Dessous', thickness: t, outer: plateOutline(IN, IN, { top: { d: t }, right: { d: t }, bottom: { d: t }, left: { d: t } }), holes: [circle(IN / 2, IN / 2, 16.5)], position: [0, -t - GUIDE - t / 2, 0], rotation: [-90, 0, 0] })
 
 // 2 demi-planches rectangulaires collées sous BP (sans crans) : chacune a un demi-rond de 35 mm sur le bord commun ; côte à côte elles forment un trou de 3,5 cm
 const R35 = 17.5
@@ -73,7 +73,7 @@ panels.push({ id: 'PA', category: 'Dessous', thickness: t, outer: half, holes: [
 panels.push({ id: 'PA', category: 'Dessous', thickness: t, outer: half, holes: [], position: [0, yHalf, IN / 4], rotation: [-90, 0, 180] })
 
 // planche du fond : carré de 5 cm percé de 4 cm, languettes sur ses 4 côtés dans les encoches des 4 parois
-panels.push({ id: 'PA', category: 'Dessous', thickness: t, outer: plateOutline(IN, IN, { top: { d: t }, right: { d: t }, bottom: { d: t }, left: { d: t } }), holes: [circle(IN / 2, IN / 2, 20)], position: [0, -t - HB - t / 2, 0], rotation: [-90, 0, 0] })
+panels.push({ id: 'PA', category: 'Dessous', thickness: t, outer: plateOutline(IN, IN, { top: { d: t }, right: { d: t }, bottom: { d: t }, left: { d: t } }), holes: [circle(IN / 2, IN / 2, 16.5)], position: [0, -t - HB - t / 2, 0], rotation: [-90, 0, 0] })
 
 // bordure du dessus : 4 bandes plates collées sur le rebord, pile à sa taille (6 mm de large, pas de débord), coins coupés droit
 const FW = 2 * t, FC = L / 2 - FW / 2 // 137
