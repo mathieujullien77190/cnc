@@ -30,7 +30,8 @@ const panels = []
 const plate = plateOutline(BODY, BODY, { top: { d: t }, right: { d: t }, bottom: { d: t }, left: { d: t } }) // languettes dans le cadre intérieur seulement
 panels.push({ id: 'P', category: 'Plateau', thickness: t, outer: plate, holes: drains, position: [0, t / 2, 0], rotation: [-90, 0, 0] })
 // planche du dessous : carrée, sans crans, collée dans le rebord
-panels.push({ id: 'P', category: 'Plateau', thickness: t, outer: rect(0, 0, PBS, PBS), holes: [...pbWins, ...drains], position: [0, -t / 2, 0], rotation: [-90, 0, 0] })
+// planche du dessous : trou central de 37,7 mm (comme PA-04), donc plus de trou de 1 mm au centre
+panels.push({ id: 'P', category: 'Plateau', thickness: t, outer: rect(0, 0, PBS, PBS), holes: [...pbWins, ...drains.filter((_, i) => i !== 4), circle(C, C, 18.85)], position: [0, -t / 2, 0], rotation: [-90, 0, 0] })
 
 // cadre extérieur : 4 bandes droites collées (avant/arrière 280, côtés 274), sans crans ni fenêtres
 for (const s of [1, -1]) {
