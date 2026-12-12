@@ -6,7 +6,7 @@ import { writeFileSync } from 'node:fs'
 import { createServer } from 'vite'
 
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
-const { plateOutline, circle, rect } = await server.ssrLoadModule('/src/models/helpers.ts')
+const { plateOutline, windowsFor, circle, rect } = await server.ssrLoadModule('/src/models/helpers.ts')
 
 const t = 3
 // cotes de la carte (à ajuster si la carte mesurée est différente) : cavité = carte, aucun jeu
@@ -19,6 +19,11 @@ const PINS = 20, PITCH = 2.54, ROWS = 25.4, PIN_D = 1.1
 const USB_W = 23, USB_Z = SIDE + 14.8, USB_Y0 = 5.5, USB_Y1 = 10.5 // 2 ports USB-C côte à côte (photo) : centre en z, de y = 5,5 à 10,5 depuis le dessous de la paroi
 // caméra : trou rond de 9 mm, centré sur la largeur ; en longueur à 31 % depuis l'antenne (photo), mesuré depuis le côté USB, puis décalé de 2 mm vers le fond (côté antenne)
 const CAM_D = 9, CAM_X = BL * 0.69 + 2, CAM_Z = DI / 2
+// bout de bois debout : plaque de 20 mm de haut sur toute la largeur de la boîte (parois comprises), crantée dans le dessus, à 13 mm du bord du trou de caméra, de l'autre côté (côté USB)
+const TAB_W = DI + 2 * t, TAB_H = 20, TAB_GAP = 13
+// plaque à plat (H) crantée à 90° sur le haut de la plaque debout : même largeur, 13 mm de profondeur, entièrement du côté USB (la languette du haut de V entre dans les encoches de son bord)
+const TOP_D = 13
+const TAB_X = CAM_X - CAM_D / 2 - TAB_GAP - t // x de la face de la plaque la plus proche de l'USB
 const HT = HI + 2 * t // hauteur des parois
 
 const x0 = (BL - (PINS - 1) * PITCH) / 2
@@ -39,11 +44,13 @@ const panels = [
   { id: 'D', category: C, thickness: t, outer: base, holes, position: [WI / 2, Y + t / 2, DI / 2], rotation: [-90, 0, 0] },
   { id: 'F', category: C, thickness: t, outer: rect(0, 0, WI + 2 * t, DI + 2 * t), holes: fondHoles, position: [WI / 2, Y + -t / 2, DI / 2], rotation: [-90, 0, 0] },
   { id: 'S', category: C, thickness: t, outer: rect(0, 0, WI + 2 * t, DI + 2 * t), position: [WI / 2, Y + -t - t / 2, DI / 2], rotation: [-90, 0, 0] },
-  { id: 'C', category: C, thickness: t, outer: base, holes: [circle(CAM_X, CAM_Z, CAM_D / 2, 48)], position: [WI / 2, Y + HI + t + t / 2, DI / 2], rotation: [-90, 0, 0] },
+  { id: 'C', category: C, thickness: t, outer: base, holes: [circle(CAM_X, CAM_Z, CAM_D / 2, 48), ...windowsFor(TAB_W, t, TAB_X, false, 0, TAB_W, -t)], position: [WI / 2, Y + HI + t + t / 2, DI / 2], rotation: [-90, 0, 0] },
+  { id: 'V', category: C, thickness: t, outer: plateOutline(TAB_W, TAB_H, { top: { d: t }, bottom: { d: t } }), position: [TAB_X + t / 2, Y + HI + 2 * t + TAB_H / 2, DI / 2], rotation: [0, -90, 0] },
+  { id: 'H', category: C, thickness: t, outer: plateOutline(TOP_D, TAB_W, { right: { d: -t } }), position: [TAB_X + t - TOP_D / 2, Y + HI + 2 * t + TAB_H + t / 2, DI / 2], rotation: [-90, 0, 0] },
   { id: 'L', category: C, thickness: t, outer: long, position: [WI / 2, Y + HT / 2, -t / 2] },
   { id: 'L', category: C, thickness: t, outer: long, position: [WI / 2, Y + HT / 2, DI + t / 2] },
   { id: 'E', category: C, thickness: t, outer: plateOutline(DI + 2 * t, HT, endSides), holes: [usb], position: [-t / 2, Y + HT / 2, DI / 2], rotation: [0, -90, 0] },
   { id: 'E', category: C, thickness: t, outer: plateOutline(DI + 2 * t, HT, endSides), position: [WI + t / 2, Y + HT / 2, DI / 2], rotation: [0, -90, 0] },
 ]
-writeFileSync('models/boitier-esp32.model.json', JSON.stringify({ format: 'cnc-model', version: 1, id: 'boitier-esp32', name: 'Boîtier ESP32', description: 'Boîte 61 × 32 × 10 mm pour une carte ESP32-S3 caméra (40 broches) : trous de broches dans le dessous et dans un fond plein, avec une plaque pleine sans trou en dessous, trou USB, trou de caméra dans le dessus.', panels }, null, 1))
+writeFileSync('models/boitier-esp32.model.json', JSON.stringify({ format: 'cnc-model', version: 1, id: 'boitier-esp32', name: 'Boîtier ESP32', description: 'Boîte 61 × 32 × 10 mm pour une carte ESP32-S3 caméra (40 broches) : trous de broches dans le dessous et dans un fond plein, avec une plaque pleine sans trou en dessous, trou USB, trou de caméra dans le dessus avec une plaque debout de 20 mm sur toute la largeur, côté USB.', panels }, null, 1))
 await server.close()

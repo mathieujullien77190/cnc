@@ -3,7 +3,7 @@
  "version": 1,
  "id": "boitier-esp32",
  "name": "Boîtier ESP32",
- "description": "Boîte 61 × 32 × 10 mm pour une carte ESP32-S3 caméra (40 broches) : trous de broches dans le dessous et dans un fond plein, avec une plaque pleine sans trou en dessous, trou USB, trou de caméra dans le dessus.",
+ "description": "Boîte 61 × 32 × 10 mm pour une carte ESP32-S3 caméra (40 broches) : trous de broches dans le dessous et dans un fond plein, avec une plaque pleine sans trou en dessous, trou USB, trou de caméra dans le dessus avec une plaque debout de 20 mm sur toute la largeur, côté USB.",
  "panels": [
   {
    "id": "D",
@@ -5764,11 +5764,175 @@
       45.791501876182146,
       15.412632135009767
      ]
+    ],
+    [
+     [
+      20.83,
+      9.666666666666666
+     ],
+     [
+      23.83,
+      9.666666666666666
+     ],
+     [
+      23.83,
+      22.333333333333332
+     ],
+     [
+      20.83,
+      22.333333333333332
+     ]
     ]
    ],
    "position": [
     30.5,
     20.5,
+    16
+   ],
+   "rotation": [
+    -90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "V",
+   "category": "Boîtier",
+   "thickness": 3,
+   "outer": [
+    [
+     0,
+     0
+    ],
+    [
+     12.666666666666666,
+     0
+    ],
+    [
+     12.666666666666666,
+     -3
+    ],
+    [
+     25.333333333333332,
+     -3
+    ],
+    [
+     25.333333333333332,
+     0
+    ],
+    [
+     38,
+     0
+    ],
+    [
+     38,
+     0
+    ],
+    [
+     38,
+     20
+    ],
+    [
+     38,
+     20
+    ],
+    [
+     25.333333333333332,
+     20
+    ],
+    [
+     25.333333333333332,
+     23
+    ],
+    [
+     12.666666666666666,
+     23
+    ],
+    [
+     12.666666666666666,
+     20
+    ],
+    [
+     0,
+     20
+    ],
+    [
+     0,
+     20
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "position": [
+    22.33,
+    32,
+    16
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "H",
+   "category": "Boîtier",
+   "thickness": 3,
+   "outer": [
+    [
+     0,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     13,
+     12.666666666666666
+    ],
+    [
+     10,
+     12.666666666666666
+    ],
+    [
+     10,
+     25.333333333333332
+    ],
+    [
+     13,
+     25.333333333333332
+    ],
+    [
+     13,
+     38
+    ],
+    [
+     13,
+     38
+    ],
+    [
+     0,
+     38
+    ],
+    [
+     0,
+     38
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "position": [
+    17.33,
+    43.5,
     16
    ],
    "rotation": [
