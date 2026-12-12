@@ -16,7 +16,7 @@ const BD = 28, SIDE = 2 // longueur, largeur de la carte, bois en plus entre les
 const DI = BD + 2 * SIDE // longueur (x), largeur (z)
 const HI = 10 // hauteur libre : barrette 2,5 + carte 1,6 + module / USB / boutons
 const PINS = 20, PITCH = 2.54, ROWS = 25.4, PIN_D = 1.1
-const USB_W = 23, USB_Z = SIDE + 14.8, USB_Y0 = 5.5, USB_Y1 = 10.5 // 2 ports USB-C côte à côte (photo) : centre en z, de y = 5,5 à 10,5 depuis le dessous de la paroi
+const USB_W = 25, USB_Z = SIDE + 14.8, USB_Y0 = 4.5, USB_Y1 = 11.5 // 2 ports USB-C côte à côte (photo) : centre en z, de y = 4,5 à 11,5 depuis le dessous de la paroi
 // caméra : trou rond de 9 mm, centré sur la largeur ; en longueur à 31 % depuis l'antenne (photo), mesuré depuis le côté USB, puis décalé de 2 mm vers le fond (côté antenne)
 const CAM_D = 9, CAM_X = BL * 0.69 + 2, CAM_Z = DI / 2
 // bout de bois debout : plaque de 20 mm de haut sur toute la largeur de la boîte (parois comprises), crantée dans le dessus, à 13 mm du bord du trou de caméra, de l'autre côté (côté USB)
