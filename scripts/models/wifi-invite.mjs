@@ -1,13 +1,19 @@
 // Génère models/wifi-invite.model.json : plaque carrée à coins arrondis de 100 mm : le QR code de la page « Chez Matou » (celui de l’onglet « Page invité » de House, clé comprise), coupé en marqueterie (noir = pièces `L`, îlots de bois = `W`), et « wifi : matoudu77 » dessous en minuscules (police Arial en minuscules, coupée : le texte est évidé).
 // Usage : node scripts/models/wifi-invite.mjs <guest-runs.json>. Le fichier est { size, runs: [{ x, y, n }] } : les suites de modules noirs du QR code, ligne par ligne (x, y en modules, n = longueur).
+// Une autre plaque du même genre : --id=<id> --nom=<nom du modèle> --texte=<texte sous le QR> (chaque id a son fichier de suites).
 // Le QR contient la clé de la page : ne pas versionner le fichier de suites ni le modèle généré.
 import { createServer } from 'vite'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 
 // Modules noirs du QR : fichier en argument ({ size, runs }), sinon le dernier fichier utilisé (RUNS, hors git), sinon les traits gravés d'un ancien modèle généré.
-const [file] = process.argv.slice(2)
-const OUT = 'models/wifi-invite.model.json'
-const RUNS = 'scripts/models/wifi-invite.runs.json'
+const [file] = process.argv.slice(2).filter((a) => !a.startsWith('--'))
+const option = (key, usual) => process.argv.find((a) => a.startsWith(`--${key}=`))?.slice(key.length + 3) ?? usual
+const ID = option('id', 'wifi-invite')
+const NAME = option('nom', 'Wifi invité')
+const label = option('texte', 'wifi : matoudu77')
+const DESCRIPTION = ID === 'wifi-invite' ? 'Plaque carrée à coins arrondis : QR code de la page « Chez Matou » et le mot de passe du wifi.' : `Plaque carrée à coins arrondis : QR code et « ${label} ».`
+const OUT = `models/${ID}.model.json`
+const RUNS = `scripts/models/${ID}.runs.json`
 const S = 100 // côté de la plaque
 const m0 = 1.9 // module du QR (mm)
 let source = file ? JSON.parse(readFileSync(file, 'utf8')) : existsSync(RUNS) ? JSON.parse(readFileSync(RUNS, 'utf8')) : null
@@ -120,7 +126,6 @@ for (const [id, loops] of loopsOf) {
 
 // Le texte est COUPÉ : tout l'intérieur de chaque lettre d'Arial (fontArial.ts) est évidé de part en part, un trou par lettre. Le centre du a, d, o (la contre-forme) est évidé aussi, puis ressort comme une petite pièce à part (famille `W`, comme la plaque). Chaque trou est comblé par sa lettre (`L`, avec le trou de sa contre-forme) : aucun pont, tout ce qui a été évidé revient en pièce à coller.
 const { ARIAL_GLYPHS, ARIAL_CAP } = await server.ssrLoadModule('/src/core/fontArial.ts')
-const label = 'wifi : matoudu77'
 const k = TEXT_H / ARIAL_CAP
 let pen = 0
 const placed = [...label].map((ch) => { const g = ARIAL_GLYPHS[ch] ?? ARIAL_GLYPHS[' ']; const at = pen; pen += g.a; return { g, at } })
@@ -184,6 +189,6 @@ const growL = (outer, holes) => ({ outer: grow(outer, GROW), holes: holes.map((h
 const lettrePanels = letters.map(({ outer: r, holes: hs }) => { const [cx, cy] = bbox(r); const g = growL(r, hs); return { id: 'L', category: 'Lettre', thickness: t, outer: g.outer, ...(hs.length ? { holes: g.holes } : {}), position: [+(cx - S / 2).toFixed(3), t / 2, +(cy - S / 2).toFixed(3)], rotation: [-90, 0, 0] } })
 const qrPanels = qrPieces.map(({ black: b, outer: r, holes: hs }) => { const [cx, cy] = bbox(r); const g = b ? growL(r, hs) : { outer: r, holes: hs }; return { id: b ? 'L' : 'W', category: b ? 'Lettre' : 'Plaque', thickness: t, outer: g.outer, ...(hs.length ? { holes: g.holes } : {}), position: [+(cx - S / 2).toFixed(3), t / 2, +(cy - S / 2).toFixed(3)], rotation: [-90, 0, 0] } })
 const panels = [{ id: 'W', category: 'Plaque', thickness: t, outer, holes: [...holes, ...qrPlateHoles], position: [0, t / 2, 0], rotation: [-90, 0, 0] }, { id: 'W', category: 'Plaque', thickness: t, outer, position: [0, -t / 2, 0], rotation: [-90, 0, 0] }, ...lettrePanels, ...centrePanels, ...qrPanels]
-writeFileSync('models/wifi-invite.model.json', JSON.stringify({ format: 'cnc-model', version: 1, id: 'wifi-invite', name: 'Wifi invité', description: 'Plaque carrée à coins arrondis : QR code de la page « Chez Matou » et le mot de passe du wifi.', panels }))
+writeFileSync(OUT, JSON.stringify({ format: 'cnc-model', version: 1, id: ID, name: NAME, description: DESCRIPTION, panels }))
 console.log({ size, module: m, qr, bottom: +(qy + qr + 5 + TEXT_H * 1.35).toFixed(1) })
 await server.close()
