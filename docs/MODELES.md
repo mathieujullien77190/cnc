@@ -93,6 +93,8 @@ Choisir un modèle (ou changer l'un de ses réglages) envoie ses pièces à la d
 
 `models/nichoir.model.json` est produit par `node scripts/models/nichoir-from-testLowPoly.mjs` (lance Vite et three de `C:/projet/testLowPoly`, appelle `makeNest` aux réglages par défaut, garde les plaques de bois, convertit le repère Z haut → Y haut et vérifie les coins). À relancer après un changement du nichoir ; ses crans sont déjà serrés par testLowPoly, d'où `snugDepths: []`.
 
+`models/mural.model.json` vient du projet `C:/projet/mural` (robot dessinateur en bois : pièces, vue 3D avec l'électronique, notice). Il est écrit par `npm run export-cnc` lancé là-bas : ne pas le modifier ici.
+
 ## Skill
 
 `/creer-modele <objet>` (`.claude/skills/creer-modele`) : Claude conçoit les planches, écrit le fichier, lance `npm run check`.
