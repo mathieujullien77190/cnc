@@ -3,7 +3,7 @@
  "version": 1,
  "id": "triangles",
  "name": "Triangles",
- "description": "Dans les coins d'un tableau de 690 × 480 mm, à plat à 5 cm du sol : cadres en équerre de 70 × 70 mm (branches de 20 mm) sur des équerres à branches de 10 mm ; au milieu de chaque bord, un rectangle de 100 × 20 mm sur une barre de 100 × 10 mm",
+ "description": "Dans les coins d'un tableau de 690 Ã— 480 mm, Ã  plat Ã  5 cm du sol : cadres en Ã©querre de 70 Ã— 70 mm (branches de 20 mm) sur des Ã©querres Ã  branches de 10 mm ; au milieu de chaque bord, un rectangle de 100 Ã— 20 mm sur une barre de 100 Ã— 10 mm",
  "colors": {
   "Triangle": "#3b2314",
   "Equerre": "#3b2314",
