@@ -3,5 +3,3 @@ dist
 fonts/
 scripts/models/wifi-invite.runs.json
 models/wifi-invite.model.json
-models/cocktails.model.json
-scripts/models/cocktails.wifi.json

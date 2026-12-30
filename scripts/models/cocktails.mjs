@@ -1,5 +1,5 @@
 // Génère models/cocktails.model.json : décorations de verre en contreplaqué de 3 mm (fruits, parasol, flamant…) une forme par invité, son nom manuscrit découpé en bois dedans, deux plaques à scanner et une qui explique l'intégrale de Gauss, brûlées.
-// Usage : node scripts/models/cocktails.mjs, ou npm run cnc dans C:/projet/cocktail. Le modèle contient les prénoms et la clé du Wi-Fi : hors Git. Les noms sont lus dans C:/projet/cocktail (`NAMES` de src/constants/party.ts) ; --noms=Ana,Bob pour d'autres.
+// Usage : node scripts/models/cocktails.mjs, ou npm run cnc dans C:/projet/cocktail. Le modèle contient les prénoms et la clé du Wi-Fi, versionnés, son choix. Les noms sont lus dans C:/projet/cocktail (`NAMES` de src/constants/party.ts) ; --noms=Ana,Bob pour d'autres.
 // Police : Segoe Script grasse, lue dans Windows, jamais copiée dans le projet (police de Microsoft : usage personnel seulement).
 // Méthode : chaque forme est une distance signée (mm, négative dans le bois) ; union = min, trou = max. Le contour à zéro est suivi sur une grille fine, puis allégé. L'épaississement des lettres et les congés sont alors exacts.
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -603,7 +603,7 @@ const textRings = (text, middle, line, h) => {
 }
 const { encode } = await import('file:///C:/projet/cocktail/node_modules/uqr/dist/index.mjs')
 const ORDER = option('page', 'https://mathieujullien77190.github.io/cocktail/commande.html')
-// Réseau et mot de passe : { ssid, password }, dans un fichier hors Git.
+// Réseau et mot de passe : { ssid, password }, dans un fichier à part.
 const WIFI = JSON.parse(readFileSync('scripts/models/cocktails.wifi.json', 'utf8'))
 for (const [k, [text, url]] of [['commander', ORDER], [`wifi : ${WIFI.password}`, `WIFI:T:WPA;S:${WIFI.ssid};P:${WIFI.password};;`]].entries()) {
   const { data, size } = encode(url, { ecc: 'M', border: 0 })
